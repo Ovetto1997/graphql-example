@@ -1,0 +1,40 @@
+type Query{
+    users(page: Int! = 0, size: Int! = 20) : [User!]!
+    user(id: ID!): User
+    orders(status: OrderStatus): [Order!]!
+    order(id: ID!): Order
+}
+
+type Mutation {
+    createUser(input: UserInput!): User!
+}
+
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    createdAt: String!
+    orders: [Order!]!
+}
+input UserInput {
+    name: String!
+    email: String!
+}
+
+type Order{
+    id: ID!
+    product: String!
+    quantity: Int!
+    unitPrice: Float!
+    total: Float!
+    status: OrderStatus!
+    createdAt: String!
+    user: User!
+}
+
+enum OrderStatus {
+    PENDING
+    PAID
+    SHIPPED
+    CANCELLED
+}
